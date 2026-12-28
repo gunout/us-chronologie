@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>🇫🇷 Cellule historique · Admission des 50 États · Sigles et chronologie</title>
+<title>🇫🇷 Cellule historique · Admission des 50 États · Chronologie par mois</title>
 
 <style>
 @font-face {
@@ -24,7 +24,6 @@ body {
     min-height: 100vh;
 }
 
-/* BANDEAU ÉTAT */
 .bandeau-etat {
     background: #ffffff;
     border-bottom: 2px solid #000091;
@@ -103,7 +102,6 @@ body {
 .tricolore .t-blanc { background: #ffffff; }
 .tricolore .t-rouge { background: #E1000F; }
 
-/* HEADER */
 .header {
     text-align: center; padding: 25px 20px; margin-bottom: 20px;
     background: linear-gradient(135deg, #ffffff, #f0f3ff);
@@ -125,7 +123,6 @@ body {
 }
 .header p { color: #666; font-size: 0.95rem; margin-top: 6px; }
 
-/* MAIN */
 .main-container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
 .search-section {
     background: #ffffff; padding: 18px 20px; border-radius: 16px;
@@ -149,12 +146,9 @@ body {
     font-family: monospace; color: #000091;
     font-size: 0.95rem; font-weight: 700;
 }
-.status-bar .bloc-horloge {
-    display: flex; flex-direction: column; gap: 2px; text-align: right;
-}
+.status-bar .bloc-horloge { display: flex; flex-direction: column; gap: 2px; text-align: right; }
 .status-bar .bloc-horloge .valeur { color: #E1000F; font-size: 1rem; }
 
-/* FILTRES / CHIPS */
 .filter-row {
     display: flex; align-items: center; gap: 8px;
     margin-bottom: 12px; flex-wrap: wrap;
@@ -174,12 +168,23 @@ body {
     cursor: pointer; transition: all 0.2s;
     letter-spacing: 0.5px;
     user-select: none;
+    display: inline-flex; align-items: center; gap: 6px;
 }
 .chip:hover { border-color: #000091; color: #000091; background: #e3e3fd; }
 .chip.active {
     background: #000091; color: #fff; border-color: #000091;
     box-shadow: 0 3px 10px rgba(0,0,145,.25);
 }
+.chip .chip-n {
+    font-size: 0.65rem;
+    background: rgba(0,0,0,.06);
+    color: #929292;
+    padding: 1px 6px;
+    border-radius: 99px;
+    font-weight: 700;
+}
+.chip.active .chip-n { background: rgba(255,255,255,.25); color: #fff; }
+
 .search-box {
     display: flex; align-items: center;
     background: #f6f6f6;
@@ -202,28 +207,83 @@ body {
 }
 .search-box input::placeholder { color: #929292; }
 
-/* SECTION TITLE */
 .section-title {
     color: #1e1e1e; font-size: 1rem; font-weight: 700;
     font-family: 'Nasalization', sans-serif;
-    margin: 16px 0 8px 0; padding-bottom: 5px;
+    margin: 22px 0 10px 0; padding-bottom: 5px;
     border-bottom: 2px solid #e5e5e5;
     border-image: linear-gradient(90deg, #000091, #ffffff, #E1000F) 1;
     letter-spacing: 0.5px;
 }
 .section-title .emoji { margin-right: 8px; }
 
-/* TIMELINE */
-.timeline {
-    position: relative;
-    padding-left: 2rem;
+/* ===== Grille de répartition par mois ===== */
+.month-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
 }
+.month-cell {
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 10px 8px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s;
+    box-shadow: 0 1px 3px rgba(0,0,145,.03);
+}
+.month-cell:hover {
+    border-color: #000091;
+    background: #f9f9ff;
+    transform: translateY(-1px);
+}
+.month-cell.active {
+    background: #000091;
+    border-color: #000091;
+    box-shadow: 0 3px 10px rgba(0,0,145,.25);
+}
+.month-cell .m-name {
+    font-family: 'Nasalization', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #3a3a3a;
+}
+.month-cell.active .m-name { color: #fff; }
+.month-cell .m-count {
+    font-family: 'Nasalization', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #000091;
+    line-height: 1.1;
+    margin: 2px 0;
+}
+.month-cell.active .m-count { color: #fff; }
+.month-cell .m-bar {
+    height: 4px;
+    border-radius: 99px;
+    background: #f0f0f0;
+    overflow: hidden;
+}
+.month-cell.active .m-bar { background: rgba(255,255,255,.3); }
+.month-cell .m-bar span {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+    background: #000091;
+    transition: width 0.5s cubic-bezier(.2,.7,.3,1);
+}
+.month-cell.active .m-bar span { background: #fff; }
+
+/* ===== Timeline ===== */
+.timeline { position: relative; padding-left: 2rem; }
 .timeline::before {
     content: '';
     position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
+    left: 0; top: 0; bottom: 0;
     width: 2px;
     background: linear-gradient(to bottom, #000091, #E1000F);
     opacity: .55;
@@ -239,8 +299,7 @@ body {
     position: absolute;
     left: -2.35rem;
     top: 1.1rem;
-    width: 14px;
-    height: 14px;
+    width: 14px; height: 14px;
     border-radius: 50%;
     background: #000091;
     border: 3px solid #f6f6f6;
@@ -254,7 +313,44 @@ body {
 .state-item.era-industriel::before { background: #E1000F; box-shadow: 0 0 0 2px #E1000F; }
 .state-item.era-xxe::before { background: #000091; box-shadow: 0 0 0 2px #000091; }
 
-/* CARTE ÉTAT */
+/* Diviseur de mois dans la timeline */
+.tl-month-divider {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 24px 0 10px 0;
+    font-family: 'Nasalization', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #E1000F;
+}
+.tl-month-divider:first-child { margin-top: 4px; }
+.tl-month-divider .dot-m {
+    position: absolute;
+    left: -2.35rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #E1000F;
+    border: 3px solid #f6f6f6;
+    box-shadow: 0 0 0 2px #E1000F;
+    z-index: 2;
+}
+.tl-month-divider .lbl {
+    background: #ffe9e9;
+    color: #E1000F;
+    padding: 3px 10px;
+    border-radius: 99px;
+    border: 1px solid #ffd0d0;
+    position: relative;
+    z-index: 2;
+}
+
 .state-card {
     background: #ffffff;
     border-radius: 12px;
@@ -348,7 +444,6 @@ body {
     font-style: italic;
 }
 
-/* STATUS */
 #status {
     margin-top: 12px;
     text-align: center;
@@ -362,7 +457,6 @@ body {
     padding: 8px;
 }
 
-/* FOOTER */
 .footer-officiel {
     background: #fff; border-top: 2px solid #000091;
     padding: 24px 20px 16px; text-align: center;
@@ -389,7 +483,6 @@ body {
     background-clip: text;
 }
 
-/* RESPONSIVE */
 @media (max-width: 600px) {
     .bandeau-etat-content { flex-direction: column; gap: 10px; padding: 10px 12px; }
     .bloc-devise { margin-left: 0; text-align: center; }
@@ -397,11 +490,13 @@ body {
     .header h1 { font-size: 1.3rem; }
     .timeline { padding-left: 1.5rem; }
     .state-item::before { left: -1.85rem; }
+    .tl-month-divider .dot-m { left: -1.85rem; }
     .filter-row { flex-direction: column; align-items: stretch; }
     .filter-row label { min-width: 0; }
-    .chip { text-align: center; }
+    .chip { text-align: center; justify-content: center; }
     .state-card { flex-direction: column; align-items: flex-start; }
     .state-abbr { width: 48px; height: 48px; font-size: 16px; }
+    .month-grid { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); }
 }
 </style>
 </head>
@@ -427,7 +522,7 @@ body {
       <em>Liberté</em>
       <em>Égalité</em>
       <em>Fraternité</em>
-      <div class="ref-legale">Chrono States v1.0 · USPS 2-letter · 1787–1959</div>
+      <div class="ref-legale">Chrono States v1.1 · Classement par mois · 1787–1959</div>
     </div>
   </div>
 </div>
@@ -436,7 +531,7 @@ body {
 
     <div class="header">
         <h1>🗺️ Cellule historique — Admission des 50 États</h1>
-        <p>Chronologie · Sigles postaux à deux lettres · De Delaware (1787) à Hawaï (1959) · 🇫🇷</p>
+        <p>Chronologie par mois · Sigles postaux à deux lettres · De Delaware (1787) à Hawaï (1959) · 🇫🇷</p>
     </div>
 
     <div class="search-section">
@@ -448,6 +543,10 @@ body {
             <div>
                 <div class="label">Période affichée</div>
                 <div class="valeur" id="era-display">Toutes</div>
+            </div>
+            <div>
+                <div class="label">Mois affiché</div>
+                <div class="valeur" id="month-display">Tous</div>
             </div>
             <div class="bloc-horloge">
                 <div class="label">Temps Universel Coordonné</div>
@@ -471,6 +570,9 @@ body {
         </div>
     </div>
 
+    <div class="section-title"><span class="emoji">📅</span> Répartition par mois calendaire</div>
+    <div class="month-grid" id="monthGrid"></div>
+
     <div class="section-title"><span class="emoji">📜</span> Chronologie de l'admission à l'Union</div>
 
     <div id="timeline" class="timeline"></div>
@@ -483,7 +585,7 @@ body {
   <div>République Française — Ministère de l'Enseignement supérieur et de la Recherche</div>
   <div class="mention-legale">
     Cellule historique — Admission des 50 États américains<br>
-    Chronologie 1787–1959 · Sigles postaux USPS à deux lettres · Sources : National Park Service, USPS
+    Chronologie par mois 1787–1959 · Sigles postaux USPS à deux lettres · Sources : National Park Service, USPS
   </div>
   <div class="copyright-footer">
     © <span id="copyrightYear">2025</span> · <span class="sig">CELLULE HISTORIQUE</span> · Tous droits réservés
@@ -567,8 +669,54 @@ const ERA_LABELS = {
     xxe: "XXe siècle"
 };
 
-let state = { era: "all", search: "" };
+/* ============================================================
+ *  MOIS : constantes + parsing
+ * ============================================================ */
+const MONTHS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const MONTH_LABELS = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
 
+function parseDate(d) {
+    const p = d.split(" ");
+    return { day: parseInt(p[0], 10), m: MONTHS.indexOf(p[1]), y: parseInt(p[2], 10) };
+}
+
+/* Nombre d'États admis pour chaque mois calendaire (global) */
+const MONTH_COUNTS = MONTHS.map((_, i) =>
+    STATES.filter(s => parseDate(s.date).m === i).length
+);
+
+/* ============================================================
+ *  ÉTAT DE L'INTERFACE
+ * ============================================================ */
+let state = { era: "all", month: "all", search: "" };
+
+/* ============================================================
+ *  RENDU : grille de répartition par mois
+ * ============================================================ */
+function renderMonthGrid() {
+    const grid = document.getElementById("monthGrid");
+    grid.innerHTML = "";
+    const max = Math.max(...MONTH_COUNTS);
+
+    MONTH_LABELS.forEach((label, i) => {
+        const cell = document.createElement("div");
+        cell.className = "month-cell" + (state.month === i ? " active" : "");
+        cell.dataset.month = i;
+        cell.innerHTML = `
+            <div class="m-name">${label}</div>
+            <div class="m-count">${MONTH_COUNTS[i]}</div>
+            <div class="m-bar"><span style="width:${(MONTH_COUNTS[i] / max * 100).toFixed(0)}%"></span></div>
+        `;
+        cell.addEventListener("click", () => {
+            setMonth(state.month === i ? "all" : i);
+        });
+        grid.appendChild(cell);
+    });
+}
+
+/* ============================================================
+ *  RENDU : timeline groupée par mois-année
+ * ============================================================ */
 function renderTimeline() {
     const container = document.getElementById("timeline");
     container.innerHTML = "";
@@ -576,11 +724,12 @@ function renderTimeline() {
     const q = state.search.toLowerCase().trim();
     const filtered = STATES.filter(s => {
         const matchEra = state.era === "all" || s.era === state.era;
+        const matchMonth = state.month === "all" || parseDate(s.date).m === state.month;
         const matchSearch = !q ||
             s.name.toLowerCase().includes(q) ||
             s.abbr.toLowerCase().includes(q) ||
             s.date.toLowerCase().includes(q);
-        return matchEra && matchSearch;
+        return matchEra && matchMonth && matchSearch;
     });
 
     document.getElementById("count-states").textContent = `${filtered.length} / ${STATES.length}`;
@@ -590,7 +739,24 @@ function renderTimeline() {
         return;
     }
 
+    let prevKey = null;
+
     filtered.forEach(s => {
+        const pd = parseDate(s.date);
+        const key = pd.y + "-" + pd.m;
+
+        /* Insère un diviseur quand le mois ou l'année change */
+        if (key !== prevKey) {
+            const div = document.createElement("div");
+            div.className = "tl-month-divider";
+            div.innerHTML = `
+                <span class="dot-m"></span>
+                <span class="lbl">${MONTH_LABELS[pd.m]} ${pd.y}</span>
+            `;
+            container.appendChild(div);
+            prevKey = key;
+        }
+
         const item = document.createElement("div");
         item.className = `state-item era-${s.era}`;
 
@@ -611,7 +777,20 @@ function renderTimeline() {
     });
 }
 
-/* FILTRES */
+/* ============================================================
+ *  FILTRE MOIS
+ * ============================================================ */
+function setMonth(m) {
+    state.month = m;
+    document.getElementById("month-display").textContent =
+        m === "all" ? "Tous" : MONTH_LABELS[m];
+    renderMonthGrid();
+    renderTimeline();
+}
+
+/* ============================================================
+ *  FILTRE ÈRE (inchangé)
+ * ============================================================ */
 document.querySelectorAll("#eraFilters .chip").forEach(chip => {
     chip.addEventListener("click", () => {
         document.querySelectorAll("#eraFilters .chip").forEach(c => c.classList.remove("active"));
@@ -622,14 +801,22 @@ document.querySelectorAll("#eraFilters .chip").forEach(chip => {
     });
 });
 
+/* ============================================================
+ *  RECHERCHE
+ * ============================================================ */
 document.getElementById("searchInput").addEventListener("input", (e) => {
     state.search = e.target.value;
     renderTimeline();
 });
 
+/* ============================================================
+ *  INITIALISATION
+ * ============================================================ */
 document.getElementById("copyrightYear").textContent = new Date().getFullYear();
+renderMonthGrid();
 renderTimeline();
-document.getElementById("status").textContent = `✅ ${STATES.length} États référencés — Chronologie 1787–1959`;
+document.getElementById("status").textContent =
+    `✅ ${STATES.length} États référencés — Chronologie par mois · 1787–1959`;
 </script>
 
 </body>
